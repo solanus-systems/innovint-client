@@ -1,5 +1,3 @@
 import InnoVintClientV1 from "./client/v1.ts";
 
-export {
-  InnoVintClientV1,
-}
+export { InnoVintClientV1 };
