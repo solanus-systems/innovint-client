@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "API client for InnoVint",
   "type": "module",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "main": "./dist/innovint-client.umd.cjs",
   "module": "./dist/innovint-client.js",
   "types": "./dist/index.d.ts",
@@ -16,7 +18,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "types:check": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "lint": "prettier --check .",
+    "format": "prettier --write ."
   },
   "keywords": [
     "innovint",
@@ -30,6 +34,7 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^25.0.10",
+    "prettier": "^3.8.1",
     "typescript": "^5.9.3",
     "vite": "^7.3.1",
     "vite-plugin-dts": "^4.5.4"

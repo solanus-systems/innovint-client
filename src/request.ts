@@ -1,5 +1,3 @@
-
-
 export interface InnoVintRequestParams {
   limit?: number;
   offset?: number;
@@ -23,7 +21,17 @@ export interface InnoVintLotsRequestParams extends InnoVintRequestParams {
   updatedAtBefore?: string;
 }
 
-type InnoVintActionsSort = "-createdAt" | "-deletedAt" | "-effectiveAt" | "-id" | "-updatedAt" | "createdAt" | "deletedAt" | "effectiveAt" | "id" | "updatedAt";
+type InnoVintActionsSort =
+  | "-createdAt"
+  | "-deletedAt"
+  | "-effectiveAt"
+  | "-id"
+  | "-updatedAt"
+  | "createdAt"
+  | "deletedAt"
+  | "effectiveAt"
+  | "id"
+  | "updatedAt";
 type InnoVintActionState = "ACTIVE" | "DELETED" | "EDITED";
 
 export interface InnoVintActionsRequestParams extends InnoVintRequestParams {

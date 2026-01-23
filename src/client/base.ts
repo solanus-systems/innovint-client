@@ -4,9 +4,7 @@ import {
   InnoVintErrorResponse,
   InnoVintData,
 } from "../response.ts";
-import {
-  InnoVintException,
-} from "../exception.ts";
+import { InnoVintException } from "../exception.ts";
 
 // Base class for InnoVint API clients
 export default abstract class InnoVintClientBase {
@@ -42,7 +40,10 @@ export default abstract class InnoVintClientBase {
 
     if (!response.ok) {
       const errorResponse = (await response.json()) as InnoVintErrorResponse;
-      throw new InnoVintException("InnoVint API request failed", errorResponse.errors);
+      throw new InnoVintException(
+        "InnoVint API request failed",
+        errorResponse.errors,
+      );
     }
 
     return (await response.json()) as InnoVintListResponse<T> | InnoVintData<T>;
@@ -61,7 +62,10 @@ export default abstract class InnoVintClientBase {
   }
 
   // Make a list request and return the data for all items
-  async paginatedGet<T, R extends InnoVintRequestParams>(path: string, params: R = {} as R) {
+  async paginatedGet<T, R extends InnoVintRequestParams>(
+    path: string,
+    params: R = {} as R,
+  ) {
     // Ask for the max items per page (200), unless we specified something else
     params.limit = params.limit || 200;
 
