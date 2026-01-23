@@ -1,4 +1,4 @@
-import { InnoVintError } from "./response";
+import { InnoVintError } from "./response.ts";
 
 export class InnoVintException extends Error {
   errors: InnoVintError[];

@@ -1,4 +1,4 @@
-import InnoVintAction from "./action";
+import InnoVintAction from "./action.ts";
 
 type InnoVintAnalysisSource =
   | "IN-HOUSE"

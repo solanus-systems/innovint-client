@@ -1,17 +1,17 @@
-import InnoVintClientBase from "./base";
+import InnoVintClientBase from "./base.ts";
 import {
   InnoVintVesselsRequestParams,
   InnoVintLotsRequestParams,
   InnoVintActionsRequestParams,
-} from "../request";
-import InnoVintLot from "../data/lot";
-import InnoVintVessel from "../data/vessel";
+} from "../request.ts";
+import InnoVintLot from "../data/lot.ts";
+import InnoVintVessel from "../data/vessel.ts";
 import {
   InnoVintAnalysisAction,
   InnoVintAnalysis,
-} from "../data/action/analysis";
-import { InnoVintNotFoundException } from "../exception";
-import { InnoVintAdditionAction } from "../data/action/addition";
+} from "../data/action/analysis.ts";
+import { InnoVintNotFoundException } from "../exception.ts";
+import { InnoVintAdditionAction } from "../data/action/addition.ts";
 
 // The public v1 InnoVint API
 export default class InnoVintClientV1 extends InnoVintClientBase {

@@ -1,4 +1,4 @@
-import InnoVintAction from "./action";
+import InnoVintAction from "./action.ts";
 
 export interface InnoVintAdditionAction extends InnoVintAction {
   actionType: "ADDITION";

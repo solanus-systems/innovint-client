@@ -1,6 +1,6 @@
-import InnoVintObject from "./object";
-import InnoVintAccessData from "./access";
-import { InnoVintWeightOrVolume } from "./unit";
+import InnoVintObject from "./object.ts";
+import InnoVintAccessData from "./access.ts";
+import { InnoVintWeightOrVolume } from "./unit.ts";
 
 type InnoVintLotColor = "red" | "white" | "rose" | "orange";
 type InnoVintLotStyle = "STILL" | "SPARKLING";
