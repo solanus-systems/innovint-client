@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowArbitraryExtensions": true,
+    "declaration": true,
+    "declarationMap": true,
+    "module": "NodeNext",
+    "outDir": "./dist",
+    "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": true,
+    "target": "es2022",
+    "removeComments": true,
+    "noImplicitAny": true,
+    "lib": ["es2023", "DOM"]
+  },
+  "include": ["./src"],
+  "exclude": ["**/*/*.test.*"]
+}

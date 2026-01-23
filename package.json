@@ -2,18 +2,36 @@
   "name": "innovint-client",
   "version": "1.0.0",
   "description": "API client for InnoVint",
-  "main": "src/index.ts",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "type": "module",
+  "files": ["dist"],
+  "main": "./dist/innovint-client.umd.cjs",
+  "module": "./dist/innovint-client.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/innovint-client.js",
+      "require": "./dist/innovint-client.umd.cjs"
+    }
   },
-  "keywords": [],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "types:check": "tsc --noEmit"
+  },
+  "keywords": [
+    "innovint",
+    "wine",
+    "api"
+  ],
   "author": {
     "name": "Nick Budak",
     "email": "nick@solanus.systems"
   },
   "license": "MIT",
-  "type": "module",
   "devDependencies": {
-    "typescript": "^5.9.3"
+    "@types/node": "^25.0.10",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.1",
+    "vite-plugin-dts": "^4.5.4"
   }
 }
