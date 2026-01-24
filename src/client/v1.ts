@@ -56,8 +56,16 @@ export default class InnoVintClientV1 extends InnoVintClientBase {
     >("vessels", { lotIn: lot.id });
   }
 
+  // Get vessels matching params that belong to a given owner
+  async getVesselsByOwner(
+    ownerName: string,
+    params: InnoVintVesselsRequestParams = {},
+  ): Promise<InnoVintVessel[]> {
+    const allVessels = await this.getVessels(params);
+    return allVessels.filter((vessel) => vessel.access.ownerTags.some((tag) => tag.name === ownerName));
+  }
+
   // Get all lots with optional filtering params
-  // By default, do not return archived lots
   async getLots(
     params: InnoVintLotsRequestParams = {},
   ): Promise<InnoVintLot[]> {
@@ -66,6 +74,15 @@ export default class InnoVintClientV1 extends InnoVintClientBase {
       "lots",
       { ...defaultParams, ...params },
     );
+  }
+
+  // Get lots matching params that belong to a given owner
+  async getLotsByOwner(
+    ownerName: string,
+    params: InnoVintLotsRequestParams = {},
+  ): Promise<InnoVintLot[]> {
+    const allLots = await this.getLots(params);
+    return allLots.filter((lot) => lot.access.ownerTags.some((tag) => tag.name === ownerName));
   }
 
   // Get a lot by its ID
