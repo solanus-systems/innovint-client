@@ -103,13 +103,13 @@ export default class InnoVintClientV1 extends InnoVintClientBase {
   }
 
   // Get all analysis data (flattening if multiple per action)
-  // By default, ignore deleted actions and sort by effective time
+  // By default, ignore deleted and sort with most recent effective first
   async getAnalyses(
     params: InnoVintActionsRequestParams = {},
   ): Promise<InnoVintAnalysis[]> {
     const defaultParams = {
       state: "ACTIVE,EDITED",
-      sortBy: "effectiveAt" as const,
+      sortBy: "-effectiveAt" as const,
     };
     const actions = await this.paginatedGet<
       InnoVintAnalysisAction,
@@ -122,13 +122,13 @@ export default class InnoVintClientV1 extends InnoVintClientBase {
   }
 
   // Get all addition actions
-  // By default, ignore deleted actions and sort by effective time
+  // By default, ignore deleted and sort with most recent effective first
   async getAdditionActions(
     params: InnoVintActionsRequestParams = {},
   ): Promise<InnoVintAdditionAction[]> {
     const defaultParams = {
       state: "ACTIVE,EDITED",
-      sortBy: "effectiveAt" as const,
+      sortBy: "-effectiveAt" as const,
     };
     return await this.paginatedGet<
       InnoVintAdditionAction,
