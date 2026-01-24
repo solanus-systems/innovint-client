@@ -20,12 +20,15 @@ export default abstract class InnoVintClientBase {
     accessToken: string;
     wineryId: string;
   }) {
+    if (!accessToken) throw new Error("Access token is required");
+    if (!wineryId) throw new Error("Winery ID is required");
+
     this.accessToken = accessToken;
     this.wineryId = wineryId;
   }
 
   // Make an HTTP GET to a url using our token and parse the JSON response
-  async authenticatedGet<T>(
+  protected async authenticatedGet<T>(
     url: string,
   ): Promise<
     InnoVintListResponse<T> | InnoVintData<T> | InnoVintErrorResponse
@@ -50,19 +53,19 @@ export default abstract class InnoVintClientBase {
   }
 
   // Convert an endpoint and some GET params into a full URL
-  private pathToUrl(path: string, params: InnoVintRequestParams = {}) {
+  protected pathToUrl(path: string, params: InnoVintRequestParams = {}) {
     return `${this.baseUrl}/wineries/${this.wineryId}/${path}?${this.paramsToQuery(params)}`;
   }
 
   // Generate a querystring like 'a=b&c=d' from an object's keys and values
-  private paramsToQuery(params: object) {
+  protected paramsToQuery(params: object) {
     return Object.entries(params)
       .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`)
       .join("&");
   }
 
   // Make a list request and return the data for all items
-  async paginatedGet<T, R extends InnoVintRequestParams>(
+  protected async paginatedGet<T, R extends InnoVintRequestParams>(
     path: string,
     params: R = {} as R,
   ) {
@@ -92,12 +95,12 @@ export default abstract class InnoVintClientBase {
   }
 
   // Fetch the data for each item from the list response
-  getResultData<T>(response: InnoVintListResponse<T>): T[] {
+  protected getResultData<T>(response: InnoVintListResponse<T>): T[] {
     return response.results.map((item) => item.data);
   }
 
   // Make a request for a single item and return just that item's data
-  async singleGet<T>(path: string, id: string) {
+  protected async singleGet<T>(path: string, id: string) {
     const response = (await this.authenticatedGet<T>(
       this.pathToUrl(`${path}/${id}`),
     )) as InnoVintData<T>;

@@ -15,7 +15,7 @@ import { InnoVintAdditionAction } from "../data/action/addition.ts";
 
 // The public v1 InnoVint API
 export default class InnoVintClientV1 extends InnoVintClientBase {
-  baseUrl = "https://sutter.innovint.us/api/v1";
+  protected readonly baseUrl = "https://sutter.innovint.us/api/v1";
 
   // Get all vessels with optional filtering params
   // By default, do not return archived vessels

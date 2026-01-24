@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { resolve } from "path";
 import { defineConfig } from "vite";
 import dts from "vite-plugin-dts";
@@ -14,4 +15,7 @@ export default defineConfig({
     sourcemap: true,
   },
   plugins: [dts()],
+  test: {
+    setupFiles: ["./test/vitest.setup.ts"],
+  },
 });
