@@ -62,7 +62,9 @@ export default class InnoVintClientV1 extends InnoVintClientBase {
     params: InnoVintVesselsRequestParams = {},
   ): Promise<InnoVintVessel[]> {
     const allVessels = await this.getVessels(params);
-    return allVessels.filter((vessel) => vessel.access.ownerTags.some((tag) => tag.name === ownerName));
+    return allVessels.filter((vessel) =>
+      vessel.access.ownerTags.some((tag) => tag.name === ownerName),
+    );
   }
 
   // Get all lots with optional filtering params
@@ -82,7 +84,9 @@ export default class InnoVintClientV1 extends InnoVintClientBase {
     params: InnoVintLotsRequestParams = {},
   ): Promise<InnoVintLot[]> {
     const allLots = await this.getLots(params);
-    return allLots.filter((lot) => lot.access.ownerTags.some((tag) => tag.name === ownerName));
+    return allLots.filter((lot) =>
+      lot.access.ownerTags.some((tag) => tag.name === ownerName),
+    );
   }
 
   // Get a lot by its ID
