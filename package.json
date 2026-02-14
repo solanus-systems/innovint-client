@@ -35,7 +35,7 @@
   "license": "MIT",
   "devDependencies": {
     "@msw/source": "^0.6.0",
-    "@mswjs/interceptors": "^0.40.0",
+    "@mswjs/interceptors": "^0.41.3",
     "@types/node": "^25.0.10",
     "prettier": "^3.8.1",
     "typescript": "^5.9.3",
